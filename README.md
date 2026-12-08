@@ -43,3 +43,14 @@ subgraph Warehouse["2. BigQuery Warehouse (europe-west2)"]
 
 **Dinesan Salimkumar**  
 Copyright (c) 2026 Dinesan Salimkumar. All rights reserved.
+---
+
+## Live Dashboard Preview & Project Report
+
+* **Project Report (PDF):** [Real-Time Payment Fraud & Customer Risk Monitor](dashboard/assets/Real-Time%20Payment%20Fraud%20%26%20Customer%20Risk%20Monitor.pdf)
+
+### Fraud Risk Overview & KPIs
+![Fraud Risk Dashboard 1](dashboard/assets/fraud-dashboard1.png)
+
+### Risk Tiers & Transaction Monitoring
+![Fraud Risk Dashboard 2](dashboard/assets/fraud-dashboard2.png)
