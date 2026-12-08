@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw_fraud
+    database: fraud-risk-platform-dev-517017
+    schema: raw_fraud
+    tables:
+      - name: payments_raw
+        description: "Raw synthetic payment events loaded from GCS NDJSON landing zone."

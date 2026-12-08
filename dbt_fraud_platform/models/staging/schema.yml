@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_payments
+    description: "Cleaned, deduplicated payment events from raw_fraud.payments_raw."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: transaction_id
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+      - name: currency
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["GBP", "EUR", "USD"]
+      - name: is_geo_mismatch
+        tests:
+          - not_null

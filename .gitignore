@@ -1,0 +1,61 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+profiles.yml
+logs/
+target/
+dbt_packages/
+.DS_Store
+
+# Streamlit CLI agent skill symlinks
+.agents/skills/developing-with-streamlit
+.claude/skills/developing-with-streamlit
+
+# Python, virtual environment & local artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+
+# dbt build artifacts & logs
+dbt_fraud_platform/target/
+dbt_fraud_platform/dbt_packages/
+dbt_fraud_platform/logs/
+
+# GCP keys / credentials (never commit)
+*.json
+!dbt_fraud_platform/models/staging/sources.yml
+
+# Python, virtual environment & local artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+
+# dbt build artifacts & logs
+dbt_fraud_platform/target/
+dbt_fraud_platform/dbt_packages/
+dbt_fraud_platform/logs/
+
+# GCP keys / credentials
+*.json
+!dbt_fraud_platform/models/staging/sources.yml
+
+# Python, virtual environment & local artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+
+# dbt build artifacts & logs
+dbt_fraud_platform/target/
+dbt_fraud_platform/dbt_packages/
+dbt_fraud_platform/logs/
+
+# GCP keys / credentials
+*.json
+!dbt_fraud_platform/models/staging/sources.yml
