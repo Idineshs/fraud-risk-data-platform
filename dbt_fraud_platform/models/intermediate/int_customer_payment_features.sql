@@ -15,7 +15,7 @@ with stg as (
         event_timestamp,
         sim_scenario,
         is_geo_mismatch,
-        unix_seconds(event_timestamp) as event_epoch_sec
+        unix_micros(event_timestamp) as event_epoch_us
     from {{ ref('stg_payments') }}
 ),
 
@@ -24,17 +24,17 @@ windowed as (
         *,
         count(*) over (
             partition by customer_id
-            order by event_epoch_sec
-            range between 600 preceding and current row
+            order by event_epoch_us
+            range between 600000000 preceding and current row
         ) as txn_count_10m,
         avg(cast(amount as float64)) over (
-            partition by customer_id
-            order by event_timestamp
+            partition by customer_id, currency
+            order by event_timestamp, event_id
             rows between unbounded preceding and 1 preceding
         ) as prior_avg_amount,
         count(*) over (
             partition by customer_id
-            order by event_timestamp
+            order by event_timestamp, event_id
             rows between unbounded preceding and 1 preceding
         ) as prior_txn_count
     from stg

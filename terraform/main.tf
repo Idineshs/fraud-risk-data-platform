@@ -1,8 +1,9 @@
+# © 2026 Dinesan Salimkumar. All rights reserved for original contributions.
 resource "google_storage_bucket" "raw_payments" {
   name                        = var.raw_bucket_name
   location                    = var.region
   uniform_bucket_level_access = true
-  force_destroy               = true
+  force_destroy               = false
 
   lifecycle_rule {
     condition {
@@ -24,7 +25,7 @@ resource "google_bigquery_dataset" "datasets" {
 
   dataset_id                 = each.key
   location                   = var.region
-  delete_contents_on_destroy = true
+  delete_contents_on_destroy = false
 
   labels = {
     project = "fraud-risk-platform"

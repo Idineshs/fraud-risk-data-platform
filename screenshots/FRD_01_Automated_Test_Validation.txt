@@ -1,0 +1,12 @@
+Local synthetic demo | Python 3.12.14 | python -m unittest -v
+
+test_currencies_and_window (test_demo.Payments.test_currencies_and_window) ... ok
+test_dashboard (test_demo.Payments.test_dashboard) ... ok
+test_medium (test_demo.Payments.test_medium) ... ok
+test_regenerated_batches (test_demo.Payments.test_regenerated_batches) ... ok
+test_replay_and_burst (test_demo.Payments.test_replay_and_burst) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.895s
+
+OK

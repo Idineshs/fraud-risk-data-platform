@@ -1,3 +1,4 @@
+# © 2026 Dinesan Salimkumar. All rights reserved for original contributions.
 terraform {
   required_version = ">= 1.5.0"
 

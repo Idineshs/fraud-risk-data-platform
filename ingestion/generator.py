@@ -1,3 +1,4 @@
+# © 2026 Dinesan Salimkumar. All rights reserved for original contributions.
 import json
 import random
 import uuid
@@ -15,8 +16,8 @@ def generate_transaction(force_fraud: bool = False) -> Dict[str, Any]:
     billing_country = random.choice(COUNTRIES[:4])
 
     if is_fraud_pattern:
-        scenario = random.choice(["high_amount", "geo_mismatch", "rapid_burst"])
-        amount = round(random.uniform(850.0, 4500.0), 2) if scenario == "high_amount" else round(random.uniform(15.0, 600.0), 2)
+        scenario = random.choice(["high_amount", "geo_mismatch"])
+        amount = round(random.uniform(1000.0, 4500.0), 2) if scenario == "high_amount" else round(random.uniform(15.0, 600.0), 2)
         ip_country = random.choice([c for c in COUNTRIES if c != billing_country]) if scenario == "geo_mismatch" else billing_country
         risk_hint = scenario
     else:
@@ -42,3 +43,19 @@ def generate_transaction(force_fraud: bool = False) -> Dict[str, Any]:
 if __name__ == "__main__":
     for _ in range(5):
         print(json.dumps(generate_transaction()))
+
+
+def batch(size=200):
+    """Include four closely spaced payments from a dedicated test customer."""
+    from datetime import timedelta
+    if size < 4:
+        raise ValueError("Provide room for the four-event test sequence")
+    rows = [generate_transaction() for _ in range(size)]
+    start = datetime.now(timezone.utc) - timedelta(minutes=3)
+    customer = "burst_" + rows[0]["event_id"]
+    for i, row in enumerate(rows[:4]):
+        row.update(customer_id=customer, amount=[25, 30, 35, 1200][i],
+                   currency="GBP", billing_country="GB", ip_country="US" if i == 3 else "GB",
+                   event_timestamp=(start + timedelta(minutes=i)).isoformat(),
+                   sim_scenario="rapid_burst")
+    return rows
