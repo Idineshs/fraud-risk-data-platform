@@ -7,7 +7,7 @@ import os
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 from google.cloud import bigquery, storage
-from ingestion.generator import generate_transaction
+from ingestion.generator import batch
 
 
 def upload_ndjson_to_gcs(bucket_name: str, blob_path: str, records: list[dict], project_id: str) -> str:
@@ -15,7 +15,7 @@ def upload_ndjson_to_gcs(bucket_name: str, blob_path: str, records: list[dict], 
     bucket = client.bucket(bucket_name)
     blob = bucket.blob(blob_path)
     ndjson_payload = "\n".join(json.dumps(row) for row in records) + "\n"
-    blob.upload_from_string(ndjson_payload, content_type="application/x-ndjson")
+    blob.upload_from_string(ndjson_payload, if_generation_match=0, content_type="application/x-ndjson")
     return f"gs://{bucket_name}/{blob_path}"
 
 
@@ -42,11 +42,11 @@ def main(num_records: int = 200) -> None:
 
     now = datetime.now(timezone.utc)
     date_partition = now.strftime("%Y-%m-%d")
-    stamp = now.strftime("%Y%m%dT%H%M%SZ")
+    stamp = now.strftime("%Y%m%dT%H%M%S%fZ")
     blob_path = f"raw/payments/dt={date_partition}/payments_{stamp}.ndjson"
     table_fqn = f"{project_id}.{raw_dataset}.{raw_table}"
 
-    records = [generate_transaction() for _ in range(num_records)]
+    records = batch(num_records)
     gcs_uri = upload_ndjson_to_gcs(bucket_name, blob_path, records, project_id)
     total_rows = load_gcs_ndjson_to_bq(gcs_uri, table_fqn, location, project_id)
 

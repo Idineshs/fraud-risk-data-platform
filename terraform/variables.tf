@@ -1,7 +1,7 @@
+# © 2026 Dinesan Salimkumar. All rights reserved for original contributions.
 variable "project_id" {
   description = "GCP project ID for the fraud data platform"
   type        = string
-  default     = "fraud-risk-platform-dev"
 }
 
 variable "region" {
